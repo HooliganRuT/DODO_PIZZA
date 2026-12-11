@@ -1,20 +1,20 @@
-print("!!Добро пожаловать в Пиццерию Додо!!")
-
+shop_name = "Пиццерия Додо"
+print(f"!!Добро пожаловать в «{shop_name}»!!")
 
 menu = {
-    "Пепперони" : 329,
-    "Маргарита" : 359,
-    "Четыре сыра" : 1500,
-    "Четыре сезона" : 499,
-    "Ветчина и грибы" : 339,
-    "Сырный цыплёнок" : 439,
-    "Жульон" : 389,
-    "Карбонара" : 439,
-    "Гавайская" : 339,
+    "Пепперони": 329,
+    "Маргарита": 359,
+    "Четыре сыра": 1500,
+    "Четыре сезона": 499,
+    "Ветчина и грибы": 339,
+    "Сырный цыплёнок": 439,
+    "Жульон": 389,
+    "Карбонара": 439,
+    "Гавайская": 339,
 }
 
 users = {
-    "Александр" : "КУШАТЬ",
+    "Александр": "КУШАТЬ",
 }
 
 basket = []
@@ -27,11 +27,11 @@ password_console = "+аккаунт"
 account_true = False
 
 
-
 def open_menu():
     print("Меню:")
     for name, price in menu.items():
         print(f"- {name} - {price} руб.")
+
 
 def add_prod():
     global all_sum
@@ -43,6 +43,7 @@ def add_prod():
         all_sum += menu[name_prod]
         print("Товар добавлен")
 
+
 def delite_prod():
     global all_sum
     name_prod = input("Введите название товара для удаления: ")
@@ -53,6 +54,7 @@ def delite_prod():
         all_sum -= menu[name_prod]
         print("Товар удален")
 
+
 def clear_basket():
     global all_sum
     oper_cl = input("Вы уверены? (Да/Нет): ")
@@ -61,12 +63,12 @@ def clear_basket():
         all_sum = 0
         print("Корзина очищена.")
 
+
 def print_basket():
     print("В корзине:")
     for i in basket:
         print(f"- {i} - {menu[i]} руб.")
     print(f"Итоговая сумма: {all_sum}")
-
 
 
 def make_order():
@@ -82,7 +84,6 @@ def make_order():
     card_num = input("Введите номер Вашей банковской карты: ")
     card_pin = input("Введите цифры с обратной стороны Вашей банковской карты: ")
     sms = input("Введите четырёх значный код из СМС: ")
-
 
     print()
     print(f"Заказ оформлен! Менеджер свяжется с Вами по телефону: {phone}")
@@ -110,10 +111,6 @@ def make_order():
     all_sum_admin += all_sum
 
 
-
-
-
-    
 def console():
     global console_true
     global password_console
@@ -126,8 +123,9 @@ def console():
     print("4) Очистить меню (К)")
     print("5) Изменить цену товара")
     print("6) Узнать итоговую выручку")
-    print("7) Изменить пароль")
-    print("8) Выйти из режима разработчика (Е)")
+    print("7) Изменить название магазина")
+    print("8) Изменить пароль")
+    print("9) Выйти из режима разработчика (Е)")
 
     try:
         oper_console = input("Введите номер действия: ")
@@ -146,9 +144,11 @@ def console():
         elif oper_console == "6":
             print(f"Итоговая выручка: {all_sum_admin} руб.")
         elif oper_console == "7":
+            shop_name = input("Введите новое название магазина: ")
+        elif oper_console == "8":
             password_console = input("Введите новый пароль: ")
             print("Пароль изменён.")
-        elif oper_console == "8" or oper_console == "Е":
+        elif oper_console == "9" or oper_console == "Е":
             oper_e = input("\033[91mВы уверены что хотите выйти? (Да/Нет): \033[0m")
             if oper_e == "Да":
                 print("Выход из режима разработчика\033[0m")
@@ -156,15 +156,16 @@ def console():
         else:
             error()
     except ValueError:
-            error()
+        error()
 
-    
+
 def add_prod_in_menu():
     name = input("\033[91mВведите название товара: ")
     price = input("Введите цену товара: ")
     menu[name] = price
     print("Товар добавлен.\033[0m")
-    
+
+
 def del_prod_in_menu():
     global menu
     name = str(input("\033[91mВведите название товара для удаления: "))
@@ -173,13 +174,15 @@ def del_prod_in_menu():
     else:
         del menu[name]
         print("Товар удален\033[0m")
-        
+
+
 def clear_menu():
     oper_cl = input("\033[91mВы уверены? (Да/Нет): ")
     if oper_cl == "Да":
         menu.clear()
         print("Меню очищено.\033[0m")
-    
+
+
 def change_prise_in_menu():
     new_price_name = input("\033[91mВведите название товара, у которого хотите поменять цену: ")
     if new_price_name not in menu:
@@ -190,12 +193,8 @@ def change_prise_in_menu():
         print("Цена товара изменена\033[0m")
 
 
-
-
-
 def error():
     print('\033[91m!!Введите правильный номер!!\033[0m')
-
 
 
 def sing_up():
@@ -206,12 +205,13 @@ def sing_up():
     users[login] = password
     account_true = True
 
+
 def sing_in():
     global account_true
     login_input = input("Введите свой логин: ")
     password_input = input("Введите свой пароль: ")
 
-    if (login_input in users) and  (password_input in users[login_input]):
+    if (login_input in users) and (password_input in users[login_input]):
         print("Вы успешно вошли!")
         account_true = True
     else:
@@ -262,7 +262,7 @@ while True:
                 elif oper == "8":
                     oper_e = input("\033[91mВы уверены что хотите выйти? (Да/Нет): \033[0m")
                     if oper_e == "Да":
-                        print("До свидания! Ждём вас снова в Пиццерии Додо!")
+                        print(f"До свидания! Ждём вас снова в {shop_name}!")
                         break
                 elif oper == "666":
                     password_console_input = input("\033[91mВведите код разработчика: \033[0m")
