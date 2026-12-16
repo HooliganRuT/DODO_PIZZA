@@ -15,7 +15,7 @@ menu = {
 
 users = {
     "Админ": "12345",
-    "Guest":"Guest"
+    "Guest": "Guest",
 }
 
 basket = []
@@ -24,6 +24,7 @@ all_sum_admin = 0
 
 console_true = False
 account_true = False
+
 
 def open_menu():
     print("Меню:")
@@ -42,21 +43,21 @@ def add_prod():
         print("Товар добавлен")
 
 
-def delite_prod():
+def delete_prod():
     global all_sum
     name_prod = input("Введите название товара для удаления: ")
     if name_prod not in basket:
-        print('\033[91mЭтого товара нет в корзине.\033[0m')
+        print("\033[91mЭтого товара нет в корзине.\033[0m")
     else:
         basket.remove(name_prod)
         all_sum -= menu[name_prod]
-        print("Товар удален")
+        print("Товар удалён")
 
 
 def clear_basket():
     global all_sum
-    oper_cl = input("Вы уверены? (Да/Нет): ")
-    if oper_cl == "Да":
+    oper_clear = input("Вы уверены? (Да/Нет): ")
+    if oper_clear == "Да":
         basket.clear()
         all_sum = 0
         print("Корзина очищена.")
@@ -64,16 +65,17 @@ def clear_basket():
 
 def print_basket():
     print("В корзине:")
+    if not basket:
+        print("Пусто.")
     for i in basket:
         print(f"- {i} - {menu[i]} руб.")
     print(f"Итоговая сумма: {all_sum}")
 
 
 def make_order():
-    global all_sum
-    global all_sum_admin
+    global all_sum, all_sum_admin
     name = input("Введите Фамилию, Имя и Отчество: ")
-    age = input("Ведите Ваш возраст: ")
+    age = input("Введите Ваш возраст: ")
     phone = input("Введите Ваш номер телефона: ")
     town = input("Введите название города, в котором Вы живёте: ")
     street = input("Введите название улицы, где Вы живёте: ")
@@ -88,27 +90,29 @@ def make_order():
         print(f"- {i} - {menu[i]} руб.")
     print(f"Итоговая сумма: {all_sum}")
 
-    users_file = open("users_file.txt", 'a')
-    users_file.write(f"ФИО: {name} \n")
-    users_file.write(f"Возраст: {age} \n")
-    users_file.write(f"Номер телефона: {phone} \n")
-    users_file.write(f"Адрес: г. {town}, {street} {house}, кв. {flat} \n")
-    users_file.write(f"\nЗаказ: \n")
+    all_sum_admin += all_sum
+
+    users_file = open("users_file.txt", "a")
+    users_file.write(f"ФИО: {name}\n")
+    users_file.write(f"Возраст: {age}\n")
+    users_file.write(f"Номер телефона: {phone}\n")
+    users_file.write(f"Адрес: г. {town}, {street} {house}, кв. {flat}\n")
+
+    users_file.write("\nЗаказ:\n")
     for i in basket:
-        users_file.write(f"- {i} - {menu[i]} руб. \n")
-    users_file.write(f"Итоговая сумма: {all_sum} руб. \n \n")
+        users_file.write(f"- {i} - {menu[i]} руб.\n")
+    users_file.write(f"Итоговая сумма: {all_sum} руб.\n\n")
 
     all_sum = 0
     basket.clear()
-    all_sum_admin += all_sum
+
 
 
 
 def console():
-    global console_true
-    global all_sum_admin
-    print("\033[91m=" * 50)
-    print("Доступные действия для разработчика:")
+    global console_true, shop_name, users
+    print("\033[91m" + "=" * 50)
+    print("Доступные действия для администратора:")
     print("1) Посмотреть меню (М)")
     print("2) Добавить товар в меню")
     print("3) Удалить товар из меню")
@@ -116,94 +120,105 @@ def console():
     print("5) Изменить цену товара")
     print("6) Узнать итоговую выручку")
     print("7) Изменить название магазина")
-    print("8) Изменить пароль")
+    print("8) Изменить пароль администратора")
     print("9) Выйти из режима разработчика (Е)")
+    print("=" * 50 + "")
 
-    try:
-        oper_console = input("Введите номер действия: ")
-        print("=" * 50)
+    oper_console = input("Введите номер действия: \033[0m").strip()
 
-        if oper_console == "1" or oper_console == "М":
-            open_menu()
-        elif oper_console == "2":
-            add_prod_in_menu()
-        elif oper_console == "3":
-            del_prod_in_menu()
-        elif oper_console == "4" or oper_console == "К":
-            clear_menu()
-        elif oper_console == "5":
-            change_prise_in_menu()
-        elif oper_console == "6":
-            print(f"Итоговая выручка: {all_sum_admin} руб.")
-        elif oper_console == "7":
-            shop_name = input("Введите новое название магазина: ")
-        elif oper_console == "8":
-            password_console = input("Введите новый пароль: ")
-            print("Пароль изменён.")
-        elif oper_console == "9" or oper_console == "Е":
-            oper_e = input("\033[91mВы уверены что хотите выйти? (Да/Нет): \033[0m")
-            if oper_e == "Да":
-                print("Выход из режима разработчика\033[0m")
-                console_true = False
-        else:
-            error()
-    except ValueError:
+    if oper_console in ("1", "М"):
+        open_menu()
+    elif oper_console == "2":
+        add_prod_in_menu()
+    elif oper_console == "3":
+        del_prod_in_menu()
+    elif oper_console in ("4", "К"):
+        clear_menu()
+    elif oper_console == "5":
+        change_price_in_menu()
+    elif oper_console == "6":
+        print(f"Итоговая выручка: {all_sum_admin} руб.")
+    elif oper_console == "7":
+        new_name = input("Введите новое название магазина: ")
+        if new_name:
+            shop_name = new_name
+            print("Название изменено.")
+    elif oper_console == "8":
+        users["Админ"] = input("Введите новый пароль: ")
+        print("Пароль изменён.")
+    elif oper_console in ("9", "Е"):
+        oper_exit = input("Вы уверены, что хотите выйти? (Да/Нет): ")
+        if oper_exit == "Да":
+            print("\033[91mВыход из режима разработчика\033[0m")
+            console_true = False
+    else:
         error()
 
 
 def add_prod_in_menu():
-    name = input("\033[91mВведите название товара: ")
+    name = input("Введите название товара: ")
+    if not name:
+        print("\033[91mНазвание не может быть пустым.\033[0m")
+        return
     price = input("Введите цену товара: ")
     menu[name] = price
-    print("Товар добавлен.\033[0m")
+    print("Товар добавлен.")
 
 
 def del_prod_in_menu():
-    global menu
-    name = str(input("\033[91mВведите название товара для удаления: "))
+    name = input("Введите название товара для удаления: ")
     if name not in menu:
-        print('Этого товара нет в меню.')
+        print("Этого товара нет в меню.")
     else:
         del menu[name]
-        print("Товар удален\033[0m")
+        print("Товар удалён.")
 
 
 def clear_menu():
-    oper_cl = input("\033[91mВы уверены? (Да/Нет): ")
+    oper_cl = input("Вы уверены? (Да/Нет): ")
     if oper_cl == "Да":
         menu.clear()
-        print("Меню очищено.\033[0m")
+        print("Меню очищено.")
 
 
-def change_prise_in_menu():
-    new_price_name = input("\033[91mВведите название товара, у которого хотите поменять цену: ")
-    if new_price_name not in menu:
-        print('Этого товара нет в меню.')
+def change_price_in_menu():
+    name = input("Введите название товара, у которого хотите поменять цену: ")
+    if name not in menu:
+        print("Этого товара нет в меню.")
     else:
-        new_price = int(input("Введите новую цену товара: "))
-        menu[new_price_name] = new_price
-        print("Цена товара изменена\033[0m")
+        new_price = input("Введите новую цену товара: ")
+        menu[name] = new_price
+        print("Цена товара изменена.")
 
 
 def error():
-    print('\033[91m!!Введите правильный номер!!\033[0m')
+    print("\033[91m!!Введите правильный номер!!\033[0m")
 
 
-def sing_up():
+def sign_up():
     global account_true
     print("Пройдите регистрацию!")
-    login = input("Введите свой новый логин: ")
-    password = input("Введите свой новый пароль: ")
+    login = input("Введите Свой новый логин: ")
+    if login in users:
+        print("\033[91mТакой логин уже занят.\033[0m")
+        return
+    if login == "Админ":
+        print("\033[91mПрава на этот логин имеют только админы!!.\033[0m")
+        return
+    password = input("Введите Свой новый пароль: ")
     users[login] = password
     account_true = True
+    print("Аккаунт создан, вы вошли!")
 
 
-def sing_in():
-    global account_true
-    login_input = input("Введите свой логин: ")
-    password_input = input("Введите свой пароль: ")
+def sign_in():
+    global account_true, console_true
+    login_input = input("Введите Свой логин: ")
+    password_input = input("Введите Свой пароль: ")
 
-    if (login_input in users) and (password_input in users[login_input]):
+    if login_input in users and users[login_input] == password_input:
+        if login_input == "Админ":
+            console_true = True
         print("Вы успешно вошли!")
         account_true = True
     else:
@@ -211,16 +226,16 @@ def sing_in():
 
 
 while True:
-    if account_true == False:
-        oper_r = input("Вы зарегистрированы здесь? (Да/Нет): ")
+    if not account_true:
+        oper_r = input("Вы зарегистрированы здесь? (Да/Нет): ").strip()
         if oper_r == "Да":
-            sing_in()
+            sign_in()
         else:
-            sing_up()
+            sign_up()
     else:
-        if console_true == False:
-            print("\033[0m=" * 50)
-            print("Доступные действия:")
+        if not console_true:
+            print("=" * 50)
+            print(f"Доступные действия:")
             print("1) Посмотреть меню (М)")
             print("2) Добавить товар в корзину")
             print("3) Удалить товар из корзины")
@@ -228,47 +243,38 @@ while True:
             print("5) Посмотреть корзину (Б)")
             print("6) Сделать заказ (З)")
             print("7) Выйти из аккаунта")
-            print("8) Выйти из пиццирии")
+            print("8) Выйти из пиццерии")
+            print("=" * 50)
 
-            try:
-                oper = input("Введите номер действия: ")
-                print("=" * 50)
+            oper = input("Введите номер действия: ")
 
-                if oper == "1" or oper == "М":
-                    open_menu()
-                elif oper == "2":
-                    add_prod()
-                elif oper == "3":
-                    delite_prod()
-                elif oper == "4" or oper == "К":
-                    clear_basket()
-                elif oper == "5" or oper == "Б":
-                    print_basket()
-                elif oper == "6" or oper == "З":
+            if oper in ("1", "М"):
+                open_menu()
+            elif oper == "2":
+                add_prod()
+            elif oper == "3":
+                delete_prod()
+            elif oper in ("4", "К"):
+                clear_basket()
+            elif oper in ("5", "Б"):
+                print_basket()
+            elif oper in ("6", "З"):
+                if basket:
                     make_order()
-                elif oper == "7":
-                    oper_e = input("\033[91mВы уверены что хотите выйти из аккаунта? (Да/Нет): \033[0m")
-                    if oper_e == "Да":
-                        print("Выход из аккаунта!")
-                        account_true = False
-                elif oper == "8":
-                    oper_e = input("\033[91mВы уверены что хотите выйти? (Да/Нет): \033[0m")
-                    if oper_e == "Да":
-                        print(f"До свидания! Ждём вас снова в {shop_name}!")
-                        break
-                elif oper == "Admin":
-                    password_console_input = input("\033[91mВведите код разработчика: \033[0m")
-                    if password_console_input == "Admin":
-                        print("\033[91mВход в режим разработчика\033[0m")
-                        console_true = True
-                        console()
-                    else:
-                        print('\033[91m!!Введите правильный код!!\033[0m')
-                elif oper == "111":
-                    print("\033[91mЕсли вы это читаете, значит вы были взломаны\033[0m")
                 else:
-                    error()
-            except ValueError:
+                    print("Корзина пуста.")
+            elif oper == "7":
+                oper_e = input("Вы уверены, что хотите выйти из аккаунта? (Да/Нет): ")
+                if oper_e == "Да":
+                    print("Выход из аккаунта!")
+                    account_true = False
+                    console_true = False
+            elif oper == "8":
+                oper_e = input("Вы уверены, что хотите выйти? (Да/Нет): ")
+                if oper_e == "Да":
+                    print(f"До свидания! Ждём вас снова в {shop_name}!")
+                    break
+            else:
                 error()
         else:
             console()
