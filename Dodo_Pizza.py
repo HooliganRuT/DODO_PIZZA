@@ -26,6 +26,7 @@ console_true = False
 account_true = False
 
 
+
 def open_menu():
     print("Меню:")
     for name, price in menu.items():
@@ -216,7 +217,7 @@ def sign_in():
     login_input = input("Введите Свой логин: ")
     password_input = input("Введите Свой пароль: ")
 
-    if login_input in users and users[login_input] == password_input:
+    if (login_input in users) and (users[login_input] == password_input):
         if login_input == "Админ":
             console_true = True
         print("Вы успешно вошли!")
@@ -227,8 +228,8 @@ def sign_in():
 
 while True:
     if not account_true:
-        oper_r = input("Вы зарегистрированы здесь? (Да/Нет): ").strip()
-        if oper_r == "Да":
+        oper_reg = input("Вы зарегистрированы здесь? (Да/Нет): ").strip()
+        if oper_reg == "Да":
             sign_in()
         else:
             sign_up()
@@ -264,14 +265,14 @@ while True:
                 else:
                     print("Корзина пуста.")
             elif oper == "7":
-                oper_e = input("Вы уверены, что хотите выйти из аккаунта? (Да/Нет): ")
-                if oper_e == "Да":
+                oper_leave = input("Вы уверены, что хотите выйти из аккаунта? (Да/Нет): ")
+                if oper_leave == "Да":
                     print("Выход из аккаунта!")
                     account_true = False
                     console_true = False
             elif oper == "8":
-                oper_e = input("Вы уверены, что хотите выйти? (Да/Нет): ")
-                if oper_e == "Да":
+                oper_exit = input("Вы уверены, что хотите выйти? (Да/Нет): ")
+                if oper_exit == "Да":
                     print(f"До свидания! Ждём вас снова в {shop_name}!")
                     break
             else:
