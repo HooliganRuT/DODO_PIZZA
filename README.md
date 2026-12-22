@@ -16,5 +16,6 @@
 
 - Язык: Python 3.10+
 
+## Тесты
 
-[! [] (https://img.youtube.com/vi/[YOUTUBE_ID_ВИДЕО](https://youtu.be/uRGTITYljKs)/0.jpg)] (https://www.youtube.com/watch?v=[YOUTUBE_ID_ВИДЕО](https://youtu.be/uRGTITYljKs))
+Тесты по ссылке: https://youtu.be/uRGTITYljKs
