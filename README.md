@@ -16,3 +16,5 @@
 
 - Язык: Python 3.10+
 
+
+[! [] (https://img.youtube.com/vi/[YOUTUBE_ID_ВИДЕО](https://youtu.be/uRGTITYljKs)/0.jpg)] (https://www.youtube.com/watch?v=[YOUTUBE_ID_ВИДЕО](https://youtu.be/uRGTITYljKs))
