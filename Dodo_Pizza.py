@@ -3,15 +3,15 @@ import json
 shop_name = "Пиццерия Додо"
 print(f"!!Добро пожаловать в «{shop_name}»!!")
 
+file_menu = open("menu.json", "r", encoding="utf-8")
+menu = json.load(file_menu)
+file_menu.close()
 
-file = open("menu.json", "r", encoding="utf-8")
-menu = json.load(file)
-file.close()
+file_users = open("menu.json", "r", encoding="utf-8")
+users = json.load(file_users)
+file_users.close()
 
-users = {
-    "Админ": "12345",
-    "Guest": "Guest",
-}
+
 
 basket = []
 all_sum = 0
@@ -19,7 +19,6 @@ all_sum_admin = 0
 
 console_true = False
 account_true = False
-
 
 
 def open_menu():
@@ -101,8 +100,6 @@ def make_order():
 
     all_sum = 0
     basket.clear()
-
-
 
 
 def console():
@@ -224,20 +221,24 @@ def sign_up():
 def sign_in():
     global account_true, console_true
     login_input = input("Введите Свой логин: ")
-    password_input = input("Введите Свой пароль: ")
-
-    if (login_input in users) and (users[login_input] == password_input):
-        if login_input == "Админ":
-            console_true = True
-        print("Вы успешно вошли!")
+    if login_input == "Гость":
         account_true = True
     else:
-        print("Неправильный логин или пароль!")
+        password_input = input("Введите Свой пароль: ")
+
+        if (login_input in users) and (users[login_input] == password_input):
+            if login_input == "Админ":
+                console_true = True
+            print("Вы успешно вошли!")
+            account_true = True
+        else:
+            print("Неправильный логин или пароль!")
 
 
 while True:
     if not account_true:
-        oper_reg = input("Вы зарегистрированы здесь? (Да/Нет): ").strip()
+        oper_reg = input(
+            "Вы зарегистрированы здесь? (Да/Нет) (Можете войти как Гость): ").strip()
         if oper_reg == "Да":
             sign_in()
         else:
