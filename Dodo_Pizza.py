@@ -213,7 +213,13 @@ def sign_up():
         print("\033[91mПрава на этот логин имеют только админы!!.\033[0m")
         return
     password = input("Введите Свой новый пароль: ")
-    users[login] = password
+
+    new_user = {}
+    new_user[login] = password
+    f = open("users.json", "w", encoding="utf-8")
+    json.dump(data, f, indent=4, ensure_ascii=False)
+    f.close()
+    
     account_true = True
     print("Аккаунт создан, вы вошли!")
 
